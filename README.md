@@ -17,6 +17,7 @@ Juego cooperativo de mazmorras para hasta 5 jugadores por sala.
 5. Tu juego estará en la dirección `https://….onrender.com` que aparece arriba.
 
 ## 3. Jugar
+- Al pulsar **Jugar online** entras en la sala de espera. Cuando todos marcan **Estoy listo**, entráis en la cueva y empieza la partida.
 - Envía la dirección a tus amigos y pulsad **Jugar online**.
 - Para una sala privada añade `?sala=nombre` al final de la dirección, por ejemplo `…onrender.com/?sala=amigos`.
 - El primero que entra en la partida es el anfitrión y su navegador mueve el mundo: debe dejar la pestaña visible.
@@ -27,5 +28,8 @@ Juego cooperativo de mazmorras para hasta 5 jugadores por sala.
     npm start
 Abre http://localhost:3000 en dos ventanas.
 
+## Fondo del menú
+El juego trae su propio fondo. Para usar otra imagen de la que tengas licencia, súbela al repositorio con el nombre `fondo.jpg` (mejor cuadrada, con la entrada en el centro).
+
 ## Actualizar
-Sube el nuevo `index.html` al repositorio; Render vuelve a desplegar solo.
+Sube los archivos nuevos al repositorio; Render vuelve a desplegar solo.

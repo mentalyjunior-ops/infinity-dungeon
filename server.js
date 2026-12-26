@@ -14,6 +14,12 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
     return res.end(page);
   }
+  // imagen de fondo opcional: si subes un fondo.jpg junto a este archivo, se usa en el menú
+  const image = path.join(__dirname, 'fondo.jpg');
+  if (pathname === '/fondo.jpg' && fs.existsSync(image)) {
+    res.writeHead(200, { 'Content-Type': 'image/jpeg' });
+    return fs.createReadStream(image).pipe(res);
+  }
   res.writeHead(404);
   res.end('No encontrado');
 });
@@ -44,8 +50,9 @@ wss.on('connection', (ws, req) => {
     let state;
     try { state = JSON.parse(raw); } catch { return; }
     if (!state || typeof state !== 'object') return;
-    const joining = state.p && !(ws.state && ws.state.p);
-    if (joining && [...room].filter((o) => o !== ws && o.state && o.state.p).length >= MAX_PLAYERS) {
+    const inside = (s) => s && (s.p || s.l); // jugando o en la sala de espera
+    const joining = inside(state) && !inside(ws.state);
+    if (joining && [...room].filter((o) => o !== ws && inside(o.state)).length >= MAX_PLAYERS) {
       return send(ws, { full: 1 });
     }
     ws.state = state;
