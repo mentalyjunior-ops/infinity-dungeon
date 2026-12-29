@@ -1,4 +1,4 @@
-# Mazmorra de cinco (online)
+# Infinity Dungeon (online)
 
 Juego cooperativo de mazmorras para hasta 5 jugadores por sala.
 

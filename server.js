@@ -1,4 +1,4 @@
-// Servidor de Mazmorra de cinco: entrega el juego y reenvía el estado entre los jugadores de cada sala.
+// Servidor de Infinity Dungeon: entrega el juego y reenvía el estado entre los jugadores de cada sala.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -74,4 +74,4 @@ setInterval(() => {
   }
 }, 30000);
 
-server.listen(PORT, () => console.log('Mazmorra de cinco en el puerto ' + PORT));
+server.listen(PORT, () => console.log('Infinity Dungeon en el puerto ' + PORT));
