@@ -10352,7 +10352,7 @@ function netRoom(){
  const code=(new URLSearchParams(location.search).get('sala')||'general').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20)||'general';
  const peers=new Map(),info=document.getElementById('salai'),field=document.getElementById('salan');let ws,sent=0;
  document.getElementById('sala').hidden=false;field.value=code;
- document.getElementById('ayuda').textContent='Comparte este enlace: quien entre en la misma sala juega contigo (máximo 5).';
+ 
  field.onchange=()=>{location.search='?sala='+encodeURIComponent(field.value.trim()||'general')};
  const connect=()=>{
   info.textContent='Conectando con el servidor…';
